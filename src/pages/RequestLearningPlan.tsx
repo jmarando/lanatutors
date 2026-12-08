@@ -236,7 +236,7 @@ const RequestLearningPlan = () => {
                 <CardContent className="p-4 flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-semibold mb-1">Personalized to Your Child's Needs</h4>
+                    <h3 className="font-semibold mb-1">Personalized to Your Child's Needs</h3>
                     <p className="text-sm text-muted-foreground">
                       Every plan is uniquely crafted based on your child's curriculum, grade level, strengths, and areas for improvement
                     </p>
@@ -248,7 +248,7 @@ const RequestLearningPlan = () => {
                 <CardContent className="p-4 flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-semibold mb-1">Expert Guidance from Day One</h4>
+                    <h3 className="font-semibold mb-1">Expert Guidance from Day One</h3>
                     <p className="text-sm text-muted-foreground">
                       Our team reviews hundreds of tutor profiles to find the perfect match for your child's learning style and academic goals
                     </p>
@@ -260,7 +260,7 @@ const RequestLearningPlan = () => {
                 <CardContent className="p-4 flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-semibold mb-1">Save Time on Research</h4>
+                    <h3 className="font-semibold mb-1">Save Time on Research</h3>
                     <p className="text-sm text-muted-foreground">
                       Skip the hassle of browsing dozens of tutor profiles - we do the matching work and deliver a ready-to-go plan
                     </p>
@@ -272,7 +272,7 @@ const RequestLearningPlan = () => {
                 <CardContent className="p-4 flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-semibold mb-1">Multi-Subject Coordination</h4>
+                    <h3 className="font-semibold mb-1">Multi-Subject Coordination</h3>
                     <p className="text-sm text-muted-foreground">
                       Need tutoring in multiple subjects? We coordinate everything and can even match you with multiple tutors if needed
                     </p>
@@ -284,7 +284,7 @@ const RequestLearningPlan = () => {
                 <CardContent className="p-4 flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-semibold mb-1">No Pressure to Commit</h4>
+                    <h3 className="font-semibold mb-1">No Pressure to Commit</h3>
                     <p className="text-sm text-muted-foreground">
                       Review the complete plan, pricing, and tutor details before deciding - there's no obligation until you accept
                     </p>

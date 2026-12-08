@@ -543,7 +543,7 @@ const SubjectLanding = () => {
           <h2 className="text-3xl font-bold mb-4">
             Get matched with a {data.name.toLowerCase()} tutor
           </h2>
-          <p className="mb-8 text-primary-foreground/90">
+          <p className="mb-8 text-primary-foreground">
             Book a free assessment call and we'll match your child with the
             right verified Kenyan tutor within 48 hours.
           </p>

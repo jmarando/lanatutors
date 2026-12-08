@@ -1,5 +1,5 @@
 import { SEO } from "@/components/SEO";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Shield } from "lucide-react";
 
@@ -32,7 +32,7 @@ const PrivacyPolicy = () => {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>1. Information We Collect</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">1. Information We Collect</h2>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
@@ -68,7 +68,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>2. How We Use Your Information</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">2. How We Use Your Information</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2">We use your personal information for the following purposes:</p>
@@ -90,7 +90,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>3. Legal Basis for Processing</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">3. Legal Basis for Processing</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2">Under the Kenya Data Protection Act, we process your personal data based on:</p>
@@ -105,7 +105,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>4. Data Sharing and Disclosure</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">4. Data Sharing and Disclosure</h2>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
@@ -139,7 +139,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>5. Data Security</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">5. Data Security</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2">We implement appropriate technical and organizational measures to protect your personal data:</p>
@@ -158,7 +158,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>6. Your Rights Under Kenyan Law</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">6. Your Rights Under Kenyan Law</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2">Under the Kenya Data Protection Act, 2019, you have the following rights:</p>
@@ -179,7 +179,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>7. Data Retention</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">7. Data Retention</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2">We retain your personal information for as long as necessary to:</p>
@@ -196,7 +196,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>8. Cookies and Tracking</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">8. Cookies and Tracking</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2">We use cookies and similar technologies to:</p>
@@ -214,7 +214,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>9. Children's Privacy</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">9. Children's Privacy</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
@@ -225,7 +225,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>10. International Data Transfers</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">10. International Data Transfers</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
@@ -236,7 +236,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>11. Changes to This Privacy Policy</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">11. Changes to This Privacy Policy</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
@@ -247,7 +247,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>12. Contact Information</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">12. Contact Information</h2>
             </CardHeader>
             <CardContent>
               <div className="text-muted-foreground space-y-2">
@@ -265,7 +265,7 @@ const PrivacyPolicy = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>13. Office of the Data Protection Commissioner</CardTitle>
+              <h2 className="text-2xl font-semibold leading-none tracking-tight">13. Office of the Data Protection Commissioner</h2>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2">

@@ -369,7 +369,7 @@ const BookConsultation = () => {
                         <Users className="w-8 h-8 text-primary" />
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-semibold text-lg mb-2">Academic Assessment Call</h4>
+                        <h2 className="font-semibold text-lg mb-2">Academic Assessment Call</h2>
                         <p className="text-sm text-muted-foreground mb-4">
                           A personalized 20-minute session to understand your child's needs and create a tailored learning plan
                         </p>
@@ -382,7 +382,7 @@ const BookConsultation = () => {
                         return <div key={index} className="flex gap-3">
                           <Icon className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                           <div>
-                            <h5 className="font-medium text-sm">{benefit.title}</h5>
+                            <h3 className="font-medium text-sm">{benefit.title}</h3>
                             <p className="text-xs text-muted-foreground">{benefit.description}</p>
                           </div>
                         </div>;
@@ -422,7 +422,7 @@ const BookConsultation = () => {
             {/* Step 2: Basic Information */}
             {step === 2 && <div className="space-y-4">
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">Basic Information</h3>
+                  <h2 className="font-semibold text-lg mb-1">Basic Information</h2>
                   <p className="text-sm text-muted-foreground">
                     Tell us about yourself and the student
                   </p>
@@ -476,7 +476,7 @@ const BookConsultation = () => {
             {/* Step 3: Learning Details */}
             {step === 3 && <div className="space-y-4">
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">Learning Details</h3>
+                  <h2 className="font-semibold text-lg mb-1">Learning Details</h2>
                   <p className="text-sm text-muted-foreground">
                     Help us understand your student's academic profile
                   </p>
@@ -570,7 +570,7 @@ const BookConsultation = () => {
             {/* Step 4: Qualifying Questions (NEW) */}
             {step === 4 && <div className="space-y-6">
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">Tell Us More About Your Child's Needs</h3>
+                  <h2 className="font-semibold text-lg mb-1">Tell Us More About Your Child's Needs</h2>
                   <p className="text-sm text-muted-foreground">
                     This helps us prepare for a more productive assessment call
                   </p>
@@ -672,7 +672,7 @@ const BookConsultation = () => {
             {/* Step 5: Schedule Date & Time */}
             {step === 5 && <div className="space-y-4">
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">Select Date & Time</h3>
+                  <h2 className="font-semibold text-lg mb-1">Select Date & Time</h2>
                   <p className="text-sm text-muted-foreground">
                     Choose a convenient time for your academic assessment call
                   </p>

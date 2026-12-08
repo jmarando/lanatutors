@@ -356,7 +356,7 @@ const CityLanding = () => {
       <section className="py-16 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <h2 className="text-3xl font-bold mb-4">{city.ctaHeading}</h2>
-          <p className="mb-8 text-primary-foreground/90">{city.ctaText}</p>
+          <p className="mb-8 text-primary-foreground">{city.ctaText}</p>
           <Button asChild size="lg" variant="secondary">
             <Link to="/book-consultation">Book Free Assessment Call</Link>
           </Button>

@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { PhotoAvatarImage } from "@/components/PhotoAvatarImage";
 import { 
   Search, 
   Calendar, 
@@ -449,7 +450,7 @@ const Home = () => {
                 <CardContent className="p-6">
                   <div className="flex flex-col items-center text-center mb-4">
                     <Avatar className="w-20 h-20 mb-3 border-2 border-black ring-2 ring-black/10">
-                      <AvatarImage src={tutor.photoUrl || undefined} alt={tutor.name} />
+                      <PhotoAvatarImage src={tutor.photoUrl} box={320} alt={tutor.name} />
                       <AvatarFallback className="text-xl bg-muted text-foreground font-semibold">
                         {tutor.photo}
                       </AvatarFallback>

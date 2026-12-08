@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { PhotoAvatarImage } from "@/components/PhotoAvatarImage";
 import { cleanDisplayText, formatName } from "@/utils/textFormatting";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
@@ -77,6 +78,7 @@ export const TutorAvatar = ({
     lg: "h-16 w-16",
     xl: "h-24 w-24",
   };
+  const photoBox = { sm: 128, md: 160, lg: 256, xl: 384 };
 
   return (
     <Avatar className={cn(sizeClasses[size], "bg-muted", className)}>
@@ -85,7 +87,7 @@ export const TutorAvatar = ({
           <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary" />
         </div>
       )}
-      <AvatarImage src={photoUrl || undefined} alt={formatName(name)} />
+      <PhotoAvatarImage src={photoUrl} box={photoBox[size]} alt={formatName(name)} />
       <AvatarFallback>
         {formatName(name)
           .split(" ")

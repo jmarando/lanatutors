@@ -9,7 +9,7 @@ All colors MUST be HSL for proper theme integration.
 @layer base {
   :root {
     /* Brand Colors - Lana Identity */
-    --primary: 7 79% 54%;              /* #ED3F27 - Primary Red for CTAs */
+    --primary: 7 79% 49%;              /* #E0311A - Primary Red for CTAs, 4.5:1 with white */
     --primary-foreground: 0 0% 100%;   /* White text on red */
     
     --secondary: 27 17% 93%;           /* #F1EDEA - Cream for backgrounds */
@@ -30,7 +30,7 @@ All colors MUST be HSL for proper theme integration.
     --popover-foreground: 0 0% 10%;
     
     --muted: 27 17% 93%;               /* Cream for muted elements */
-    --muted-foreground: 0 0% 45%;      /* Gray text */
+    --muted-foreground: 0 0% 42%;      /* Gray text, 4.5:1 on cream */
     
     --border: 0 0% 82%;                /* #D1D1D6 - Light gray borders */
     --input: 0 0% 82%;

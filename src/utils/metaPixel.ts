@@ -10,6 +10,8 @@ declare global {
   interface Window {
     fbq?: ((...args: unknown[]) => void) & { queue?: unknown[] };
     _fbq?: unknown;
+    // Defined in index.html: holds third-party scripts back until the page has loaded.
+    afterPageReady?: (fn: () => void) => void;
   }
 }
 
@@ -31,10 +33,15 @@ export function initMetaPixel() {
     n.version = "2.0";
     n.queue = [];
 
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://connect.facebook.net/en_US/fbevents.js";
-    document.head.appendChild(script);
+    // The calls below wait in the queue until the script arrives.
+    const load = () => {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(script);
+    };
+    if (window.afterPageReady) window.afterPageReady(load);
+    else load();
   }
   /* eslint-enable @typescript-eslint/no-explicit-any */
 

@@ -1,22 +1,47 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-W43P59FD');</script>
-    <!-- End Google Tag Manager -->
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0XL1Q0XXCE"></script>
+    <!-- Google Tag Manager and Google Analytics 4. Their queues exist from the start, so no event is lost; the
+         scripts themselves are fetched once the page has loaded, so they don't compete with it on a slow phone. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
       gtag('js', new Date());
       gtag('config', 'G-0XL1Q0XXCE');
+
+      // afterPageReady(fn) runs fn once: when the page has loaded and is idle, as soon as the visitor taps,
+      // scrolls or types, or after 4 seconds, whichever comes first. src/utils/metaPixel.ts uses it too.
+      window.afterPageReady = (function () {
+        var queue = [];
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function run() {
+          if (!queue) return;
+          var waiting = queue;
+          queue = null;
+          events.forEach(function (name) { window.removeEventListener(name, run, true); });
+          waiting.forEach(function (fn) { fn(); });
+        }
+        events.forEach(function (name) { window.addEventListener(name, run, { capture: true, passive: true }); });
+        window.addEventListener('load', function () {
+          if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2000 });
+          else setTimeout(run, 200);
+        });
+        setTimeout(run, 4000);
+        return function (fn) { if (queue) queue.push(fn); else fn(); };
+      })();
+
+      window.afterPageReady(function () {
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-W43P59FD',
+         'https://www.googletagmanager.com/gtag/js?id=G-0XL1Q0XXCE'].forEach(function (src) {
+          var tag = document.createElement('script');
+          tag.async = true;
+          tag.src = src;
+          document.head.appendChild(tag);
+        });
+      });
     </script>
-    <!-- End Google Analytics 4 -->
+    <!-- End Google Tag Manager and Google Analytics 4 -->
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.png?v=2" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">

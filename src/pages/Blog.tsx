@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { SEO } from "@/components/SEO";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Calendar, User } from "lucide-react";
 import { prerenderData } from "@/lib/prerenderData";
 import { formatPublishedDate } from "@/lib/publishedDate";
@@ -92,7 +92,7 @@ export default function Blog() {
                       </div>
                     )}
                     <CardHeader>
-                      <CardTitle className="line-clamp-2">{post.title}</CardTitle>
+                      <h2 className="text-2xl font-semibold leading-none tracking-tight line-clamp-2">{post.title}</h2>
                       <CardDescription className="line-clamp-3">
                         {post.excerpt}
                       </CardDescription>
