@@ -153,6 +153,13 @@ test("icon buttons and filter menus have names", async () => {
   assert.match(login, /aria-label=\{showPassword \? "Hide password" : "Show password"\}/);
 });
 
+// The header is sticky at z-50; a filter button with the same stacking order is drawn over it on scroll.
+test("the tutor filters scroll under the header", () => {
+  const triggers = [...tutorSearch.matchAll(/<SelectTrigger[^>]*>/g)].map((m) => m[0]);
+  assert.equal(triggers.length, 4);
+  for (const trigger of triggers) assert.doesNotMatch(trigger, /\bz-/);
+});
+
 test("faded white text is not used on the red call-to-action bands", () => {
   const pages = readdirSync(new URL("src/pages/", root)).filter((f) => f.endsWith(".tsx"));
   return Promise.all(pages.map(async (file) => assert.doesNotMatch(await read(`src/pages/${file}`), /text-primary-foreground\/\d/, file)));
