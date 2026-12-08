@@ -14,14 +14,17 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const Unsubscribe = () => {
   const [params] = useSearchParams();
   const initialEmail = (params.get("e") || params.get("email") || "").trim();
+  // Links in bulk mail carry an encrypted token instead of the address.
+  const token = params.get("t") || "";
 
   const [email, setEmail] = useState(initialEmail);
-  const [status, setStatus] = useState<Status>(initialEmail ? "loading" : "confirm");
+  const [linkEmail, setLinkEmail] = useState("");
+  const [status, setStatus] = useState<Status>(initialEmail || token ? "loading" : "confirm");
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    if (!initialEmail) return;
+    if (!initialEmail && !token) return;
     let active = true;
     const timer = setTimeout(() => {
       if (active) setStatus((s) => (s === "loading" ? "confirm" : s));
@@ -29,12 +32,18 @@ const Unsubscribe = () => {
 
     (async () => {
       try {
-        const { data, error } = await supabase.functions.invoke(
-          `unsubscribe-email?email=${encodeURIComponent(initialEmail)}`,
-          { method: "GET" },
-        );
+        const query = token
+          ? `t=${encodeURIComponent(token)}`
+          : `email=${encodeURIComponent(initialEmail)}`;
+        const { data, error } = await supabase.functions.invoke(`unsubscribe-email?${query}`, {
+          method: "GET",
+        });
         if (!active) return;
         if (error) throw error;
+        if (token && data?.email) {
+          setEmail(data.email);
+          setLinkEmail(data.email);
+        }
         setStatus(data?.suppressed ? "already" : "confirm");
       } catch {
         if (active) setStatus("confirm");
@@ -45,7 +54,7 @@ const Unsubscribe = () => {
       active = false;
       clearTimeout(timer);
     };
-  }, [initialEmail]);
+  }, [initialEmail, token]);
 
   const handleUnsubscribe = async () => {
     const value = email.trim().toLowerCase();
@@ -57,8 +66,10 @@ const Unsubscribe = () => {
     setSubmitting(true);
     setMessage("");
     try {
+      // Use the link's token unless the person typed a different address.
+      const who = linkEmail && value === linkEmail ? { token } : { email: value };
       const { error } = await supabase.functions.invoke("unsubscribe-email", {
-        body: { email: value, source: "unsubscribe-page" },
+        body: { ...who, source: "unsubscribe-page" },
       });
       if (error) throw error;
       setEmail(value);

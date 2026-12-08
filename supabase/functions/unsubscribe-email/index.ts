@@ -20,6 +20,23 @@ const json = (body: unknown, status = 200) =>
     headers: { "Content-Type": "application/json", ...corsHeaders },
   });
 
+const bytesFrom = (b64: string) =>
+  Uint8Array.from(atob(b64.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+
+// Bulk-mail links carry the address encrypted (AES-256-GCM: 12-byte IV, then ciphertext and tag).
+const addressFromToken = async (token: string): Promise<string | null> => {
+  const secret = Deno.env.get("UNSUBSCRIBE_KEY");
+  if (!secret) return null;
+  try {
+    const data = bytesFrom(token);
+    const key = await crypto.subtle.importKey("raw", bytesFrom(secret), "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(0, 12) }, key, data.slice(12));
+    return new TextDecoder().decode(plain);
+  } catch {
+    return null;
+  }
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -27,11 +44,21 @@ serve(async (req) => {
     const url = new URL(req.url);
     let email = (url.searchParams.get("email") || url.searchParams.get("e") || "").trim();
     let source = url.searchParams.get("source") || undefined;
+    let token = url.searchParams.get("t") || "";
 
     if (req.method === "POST") {
+      // A mailbox provider's one-click unsubscribe posts a form, with the token only in the URL (RFC 8058).
+      const oneClick = /form/i.test(req.headers.get("content-type") ?? "");
       const body = await req.json().catch(() => ({}));
       email = String(body.email ?? email ?? "").trim();
-      source = body.source ?? source;
+      token = String(body.token ?? token);
+      source = body.source ?? source ?? (oneClick ? "one-click" : undefined);
+    }
+
+    if (token) {
+      const address = await addressFromToken(token);
+      if (!address) return json({ error: "This unsubscribe link is not valid" }, 400);
+      email = address;
     }
 
     email = email.toLowerCase();
