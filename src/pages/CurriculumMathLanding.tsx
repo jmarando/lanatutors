@@ -306,7 +306,7 @@ const CurriculumMathLanding = ({ slugOverride }: { slugOverride?: string }) => {
           <h2 className="text-3xl font-bold mb-4">
             Get matched with a {data.curriculum} maths tutor
           </h2>
-          <p className="mb-8 text-primary-foreground/90">
+          <p className="mb-8 text-primary-foreground">
             Book a free 20-minute assessment call. We'll diagnose where your child is and match them to the right verified tutor within 48 hours.
           </p>
           <Button asChild size="lg" variant="secondary">

@@ -256,7 +256,7 @@ const DecemberClasses = () => {
       <section className="py-14 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <h2 className="text-3xl font-bold mb-3">Hold a seat for your child</h2>
-          <p className="mb-8 text-primary-foreground/90">Reserving is free, and nothing is paid until your class is confirmed.</p>
+          <p className="mb-8 text-primary-foreground">Reserving is free, and nothing is paid until your class is confirmed.</p>
           <Reserve label="Reserve a seat on WhatsApp" message={reserveMessage()} variant="secondary" size="lg" />
         </div>
       </section>

@@ -23,12 +23,12 @@ export default defineConfig(({ mode }) => ({
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
+        // Only list libraries every visitor needs, or that the first screen never touches. Naming the chart and PDF
+        // libraries here put small shared helpers inside their chunks, so every page downloaded both.
         manualChunks: {
           "vendor-react": ["react", "react-dom", "react-router-dom"],
           "vendor-supabase": ["@supabase/supabase-js"],
           "vendor-query": ["@tanstack/react-query"],
-          "vendor-charts": ["recharts"],
-          "vendor-pdf": ["jspdf", "html2canvas"],
           "vendor-dates": ["date-fns", "date-fns-tz", "react-day-picker"],
         },
       },

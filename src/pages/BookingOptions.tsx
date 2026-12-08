@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { User, Package, FileText, Calendar, GraduationCap } from "lucide-react";
 import { SEO } from "@/components/SEO";
@@ -99,7 +99,7 @@ const BookingOptions = () => {
                     <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                       <Icon className="w-7 h-7 text-primary" />
                     </div>
-                    <CardTitle className="text-2xl mb-2">{option.title}</CardTitle>
+                    <h2 className="text-2xl font-semibold leading-none tracking-tight mb-2">{option.title}</h2>
                     <CardDescription className="text-base">
                       {option.description}
                     </CardDescription>

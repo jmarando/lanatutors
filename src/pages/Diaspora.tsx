@@ -244,7 +244,7 @@ const Diaspora = () => {
       <section className="py-16 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <h2 className="text-3xl font-bold mb-4">Get matched with a Kenyan tutor</h2>
-          <p className="mb-8 text-primary-foreground/90">
+          <p className="mb-8 text-primary-foreground">
             Book a free assessment call. We'll match your child with the right verified Kenyan tutor within 48 hours, in your timezone.
           </p>
           <Button asChild size="lg" variant="secondary">

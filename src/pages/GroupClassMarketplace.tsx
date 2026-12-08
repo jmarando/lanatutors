@@ -112,7 +112,7 @@ const GroupClassMarketplace = () => {
           {/* Filters */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
             <Select value={curriculumFilter} onValueChange={setCurriculumFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Curriculum">
                 <SelectValue placeholder="All Curricula" />
               </SelectTrigger>
               <SelectContent>
@@ -124,7 +124,7 @@ const GroupClassMarketplace = () => {
             </Select>
 
             <Select value={gradeFilter} onValueChange={setGradeFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Grade">
                 <SelectValue placeholder="All Grades" />
               </SelectTrigger>
               <SelectContent>
@@ -136,7 +136,7 @@ const GroupClassMarketplace = () => {
             </Select>
 
             <Select value={subjectFilter} onValueChange={setSubjectFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Subject">
                 <SelectValue placeholder="All Subjects" />
               </SelectTrigger>
               <SelectContent>
@@ -148,7 +148,7 @@ const GroupClassMarketplace = () => {
             </Select>
 
             <Select value={dayFilter} onValueChange={setDayFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Day">
                 <SelectValue placeholder="All Days" />
               </SelectTrigger>
               <SelectContent>

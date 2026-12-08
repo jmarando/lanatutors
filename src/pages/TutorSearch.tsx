@@ -218,7 +218,7 @@ const TutorSearch = () => {
           setSelectedTeachingLevel("all");
           setSelectedSubject("all");
         }}>
-            <SelectTrigger className="w-48 h-12 bg-background z-50">
+            <SelectTrigger aria-label="Curriculum" className="w-48 h-12 bg-background z-50">
               <SelectValue placeholder="All Curricula" />
             </SelectTrigger>
             <SelectContent className="bg-background z-50">
@@ -232,7 +232,7 @@ const TutorSearch = () => {
           setSelectedTeachingLevel(val);
           setSelectedSubject("all");
         }}>
-            <SelectTrigger className="w-48 h-12 bg-background z-50">
+            <SelectTrigger aria-label="Level" className="w-48 h-12 bg-background z-50">
               <SelectValue placeholder="All Levels" />
             </SelectTrigger>
             <SelectContent className="bg-background z-50">
@@ -244,7 +244,7 @@ const TutorSearch = () => {
           </Select>
 
           <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-            <SelectTrigger className="w-48 h-12 bg-background z-50">
+            <SelectTrigger aria-label="Subject" className="w-48 h-12 bg-background z-50">
               <SelectValue placeholder="All Subjects" />
             </SelectTrigger>
             <SelectContent className="bg-background z-50 max-h-[300px]">
@@ -255,7 +255,7 @@ const TutorSearch = () => {
           </Select>
 
           <Select value={selectedLocation} onValueChange={setSelectedLocation}>
-            <SelectTrigger className="w-48 h-12 bg-background z-50">
+            <SelectTrigger aria-label="Location" className="w-48 h-12 bg-background z-50">
               <SelectValue placeholder="All Locations" />
             </SelectTrigger>
             <SelectContent className="bg-background z-50 max-h-[300px]">

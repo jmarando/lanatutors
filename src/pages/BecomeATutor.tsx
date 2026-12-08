@@ -262,14 +262,14 @@ const BecomeATutor = () => {
             {step === 1 && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-semibold text-lg mb-4">Our Vetting Process</h3>
+                  <h2 className="font-semibold text-lg mb-4">Our Vetting Process</h2>
                   <div className="space-y-3 mb-6">
                     <div className="flex gap-3 p-3 bg-primary/5 rounded-lg border border-primary/20">
                       <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold">
                         1
                       </div>
                       <div>
-                        <h4 className="font-semibold text-sm">Initial Vetting</h4>
+                        <h3 className="font-semibold text-sm">Initial Vetting</h3>
                         <p className="text-sm text-muted-foreground">
                           We review your application and verify you meet our requirements below
                         </p>
@@ -281,7 +281,7 @@ const BecomeATutor = () => {
                         2
                       </div>
                       <div>
-                        <h4 className="font-semibold text-sm">Expert Conversation</h4>
+                        <h3 className="font-semibold text-sm">Expert Conversation</h3>
                         <p className="text-sm text-muted-foreground">
                           If you pass, we'll invite you for a 30-minute video call with a Lana Expert
                         </p>
@@ -293,7 +293,7 @@ const BecomeATutor = () => {
                         3
                       </div>
                       <div>
-                        <h4 className="font-semibold text-sm">Enrollment & Profile Setup</h4>
+                        <h3 className="font-semibold text-sm">Enrollment & Profile Setup</h3>
                         <p className="text-sm text-muted-foreground">
                           Upon approval, you'll be enrolled to complete your profile and access the tutor dashboard
                         </p>
@@ -303,7 +303,7 @@ const BecomeATutor = () => {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-lg mb-4">Tutor Requirements</h3>
+                  <h2 className="font-semibold text-lg mb-4">Tutor Requirements</h2>
                   <p className="text-sm text-muted-foreground mb-6">
                     Before you apply, please ensure you meet the following requirements:
                   </p>
@@ -319,7 +319,7 @@ const BecomeATutor = () => {
                             <Icon className="w-8 h-8 text-primary" />
                           </div>
                           <div>
-                            <h4 className="font-semibold mb-1">{req.title}</h4>
+                            <h3 className="font-semibold mb-1">{req.title}</h3>
                             <p className="text-sm text-muted-foreground">{req.description}</p>
                           </div>
                         </CardContent>
@@ -343,7 +343,7 @@ const BecomeATutor = () => {
             {step === 2 && (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">Basic Information</h3>
+                  <h2 className="font-semibold text-lg mb-2">Basic Information</h2>
                   <p className="text-sm text-muted-foreground mb-4">
                     This is initial information for vetting purposes. You'll complete your full tutor profile after approval.
                   </p>
@@ -571,14 +571,14 @@ const BecomeATutor = () => {
                 </div>
                 
                 <div>
-                  <h3 className="font-semibold text-2xl mb-2">Application Submitted!</h3>
+                  <h2 className="font-semibold text-2xl mb-2">Application Submitted!</h2>
                   <p className="text-muted-foreground max-w-md mx-auto">
                     Thank you for applying to become a Lana tutor. We've received your application and will begin the vetting process.
                   </p>
                 </div>
 
                 <div className="bg-muted/50 border rounded-lg p-6 max-w-md mx-auto">
-                  <h4 className="font-semibold mb-3">What Happens Next?</h4>
+                  <h3 className="font-semibold mb-3">What Happens Next?</h3>
                   <ul className="text-sm text-left space-y-3">
                     <li className="flex gap-2">
                       <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-semibold">

@@ -36,7 +36,7 @@ export const SiteFooter = () => (
               </svg>
             </a>
           </div>
-          <a href="https://wa.me/254117512316" target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-sm font-medium text-primary hover:underline">
+          <a href="https://wa.me/254117512316" target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary">
             Chat with us on WhatsApp
           </a>
         </div>

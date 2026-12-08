@@ -319,7 +319,7 @@ const TutorsInKenya = () => {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Ready to find your child's tutor?
           </h2>
-          <p className="mb-8 text-primary-foreground/90">
+          <p className="mb-8 text-primary-foreground">
             Book a free assessment call and get matched with a verified Kenyan
             tutor within 48 hours.
           </p>
